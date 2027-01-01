@@ -1,12 +1,15 @@
-# VYRO TEC makeup artist portfolios
+# VYRO TEC portfolios
 
-Three plain HTML, CSS and JavaScript websites. No build step, no npm install.
+Six plain HTML, CSS and JavaScript websites. No build step, no npm install.
 
 | Folder | Site |
 |---|---|
 | `magazine/` | Sarani: pages turn like a magazine |
 | `mirror/` | Kannadi: wipe the steamed mirror, drag before and after |
 | `shade/` | Rathu: pick a lipstick and the whole site changes colour |
+| `kavindu/` | Developer portfolio, dark blue: moving network, tech orbiting the photo |
+| `nethmi/` | Developer portfolio, pink and violet: petals, moving shapes |
+| `isuru/` | Developer portfolio, green and gold: aurora light, sliding projects |
 | `shared/` | The bride illustration (`face.js`) and the fonts |
 
 `index.html` in the root links to all three.

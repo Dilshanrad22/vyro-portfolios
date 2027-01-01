@@ -1,0 +1,11 @@
+@font-face{font-family:"Outfit";font-weight:100 800;font-display:swap;src:url(../shared/fonts/outfit-latin-wght-normal.woff2) format("woff2")}
+/* Nethmi: soft pink and violet, falling petals, moving blobs */
+:root{--font:Outfit;--bg:#fff0f6;--tx:#3a1440;--mu:#6f4a75;--a:#c42a78;--gr:linear-gradient(90deg,#f0407f,#9a3fe0);--btn:linear-gradient(90deg,#d92a72,#9a3fe0);--on:#fff;--card:rgba(255,255,255,.82);--bd:rgba(217,42,114,.16);--bd2:rgba(154,63,224,.4);--chip:#ffe0ec;--ct:#8c1d5a;--in:#fff;--navbg:rgba(255,240,246,.86);--navbg2:#fff;--ph:linear-gradient(160deg,#ffd0e2,#d9b8ff);--gl:rgba(217,42,114,.35);--from:translateY(60px) scale(.9)}
+body{background:radial-gradient(circle at 90% 8%,#ecd4ff 0,transparent 40%) fixed,radial-gradient(circle at 0 80%,#ffd3e3 0,transparent 42%) fixed,var(--bg);font-size:18px}
+.card,.stats div{box-shadow:0 14px 36px rgba(154,63,224,.1)}.rv{transition:opacity .6s,transform .9s cubic-bezier(.3,1.500,.5,1),box-shadow .3s}
+.circle{border:0;border-radius:58% 42% 48% 52%/52% 46% 54% 48%;animation:morph 9s ease-in-out infinite alternate;box-shadow:0 26px 60px rgba(154,63,224,.3)}@keyframes morph{50%{border-radius:44% 56% 58% 42%/48% 58% 42% 52%}to{border-radius:52% 48% 40% 60%/58% 42% 58% 42%}}
+.blob{position:absolute;border-radius:46% 54% 60% 40%/50% 44% 56% 50%;opacity:.75}.b1{inset:-7% 8% 8% -7%;background:#ff9cc3;animation:turn 16s linear infinite}.b2{inset:8% -7% -7% 8%;background:#c79bff;animation:turn 20s linear infinite reverse}@keyframes turn{to{transform:rotate(1turn)}}
+.star{position:absolute;z-index:3;color:#ffb627;width:44px;animation:tw 2.200s ease-in-out infinite alternate}.s1{left:-6%;top:12%}.s2{right:-4%;top:24%;width:30px;color:#f0407f;animation-delay:-.7s}.s3{left:4%;bottom:4%;width:28px;color:#9a3fe0;animation-delay:-1.300s}.s4{right:8%;bottom:-5%;animation-delay:-1.800s}@keyframes tw{from{transform:scale(.4) rotate(-30deg);opacity:.4}to{transform:scale(1.100) rotate(20deg)}}
+.photo{z-index:0}.circle{z-index:1}
+.c{animation:wave 3.200s ease-in-out infinite;animation-delay:calc(var(--k)*110ms)}@keyframes wave{0%,40%,100%{transform:none}18%{transform:translateY(-16px) rotate(-4deg)}}
+.card.in:hover{transform:translateY(-10px);box-shadow:0 26px 50px rgba(217,42,114,.22)}.card.in{transition-delay:0s}.icon{border-radius:50%}.soc a{border-radius:20px}

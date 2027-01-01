@@ -1,0 +1,12 @@
+@font-face{font-family:"Plus Jakarta Sans";font-weight:100 800;font-display:swap;src:url(../shared/fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2")}
+/* Isuru: deep green and gold, aurora light, projects that slide sideways */
+:root{--font:"Plus Jakarta Sans";--bg:#03150f;--tx:#f0fff7;--mu:#a5c9b9;--a:#4ff0a8;--gr:linear-gradient(90deg,#4ff0a8,#ffe066);--btn:linear-gradient(90deg,#4ff0a8,#c9f26a);--on:#04261a;--card:rgba(9,44,33,.74);--bd:rgba(79,240,168,.18);--bd2:rgba(79,240,168,.42);--chip:rgba(255,224,102,.13);--ct:#ffe78f;--in:rgba(3,21,15,.7);--navbg:rgba(3,21,15,.84);--navbg2:#07261b;--ph:radial-gradient(circle at 50% 25%,#17a673,#05382a 78%);--gl:rgba(79,240,168,.3);--from:perspective(900px) rotateX(-38deg) translateY(50px)}
+.rv{transform-origin:50% 0}
+.rip{position:absolute;inset:0;border-radius:50%;border:3px solid #4ff0a8;animation:rip 4.500s linear infinite}.r2{animation-delay:-1.500s;border-color:#ffe066}.r3{animation-delay:-3s}@keyframes rip{from{transform:scale(1);opacity:.85}to{transform:scale(1.380);opacity:0}}
+.photo{width:min(84%,420px)}.name{perspective:700px}
+.c{animation:flip 5.500s cubic-bezier(.3,.8,.3,1) infinite both;animation-delay:calc(var(--k)*80ms);transform-origin:50% 60%}@keyframes flip{0%{transform:rotateX(-95deg);opacity:0}14%,86%{transform:none;opacity:1}100%{transform:rotateX(95deg);opacity:0}}
+.hero{grid-template-columns:1fr 1.200fr}.hero .intro{order:2}
+.proj{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:26px;padding:10px 0 26px;scrollbar-color:var(--a) transparent}.proj .card{flex:0 0 min(82vw,400px);scroll-snap-align:center}
+.card{border-radius:14px}.card.in{transition-delay:0s}.card.in:hover{transform:translateY(-8px);border-color:#ffe066}.btn{border-radius:12px}.icon{border-radius:12px}.stats div{border-radius:14px}
+.stats svg,.stats b{color:#ffe066}@media(max-width:760px){.hero{grid-template-columns:1fr}.photo{width:min(66vw,260px)}}
+#bg{filter:blur(16px);transform:scale(1.06)}

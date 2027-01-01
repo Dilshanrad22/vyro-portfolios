@@ -1,0 +1,6 @@
+// petals fall slowly and drift with the scroll
+const PC=['#ff9cc3','#ffc2d9','#d3adff','#ffb9a3'];
+scene((w,h)=>Array.from({length:w<700?20:36},(_,i)=>({x:(i*163.700)%w,y:(i*97.100+i*i*7)%(h+80),r:7+(i*5)%9,v:.45+(i%6)*.13,a:i,c:PC[i%4]})),(g,w,h,t,P)=>P.forEach((p,i)=>{
+ p.y+=p.v;const x=p.x+Math.sin(t/1700+i)*34,y=(p.y-scrollY*.12*(1+i%3)+h*60)%(h+80)-40,s=Math.cos(t/900+i*1.700);g.save();g.translate(x,y);g.rotate(Math.sin(t/1400+i)*1.200+p.a);g.scale(1,.35+.65*Math.abs(s));g.fillStyle=p.c;g.globalAlpha=.5;g.beginPath();g.moveTo(0,-p.r);g.bezierCurveTo(p.r*1.200,-p.r*.8,p.r*.9,p.r*.9,0,p.r);g.bezierCurveTo(-p.r*.9,p.r*.9,-p.r*1.200,-p.r*.8,0,-p.r);g.fill();g.restore()}));
+// a little sparkle where you tap
+addEventListener('pointerdown',e=>{if(calm)return;for(let i=0;i<8;i++){const s=document.createElement('i');s.style.cssText=`position:fixed;z-index:30;left:${e.clientX-5}px;top:${e.clientY-5}px;width:10px;height:10px;border-radius:50%;pointer-events:none;background:${PC[i%4]}`;document.body.append(s);s.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(i*.785)*56}px,${Math.sin(i*.785)*56}px) scale(.2)`,opacity:0}],{duration:650,easing:'ease-out'}).onfinish=()=>s.remove()}});
