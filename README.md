@@ -7,9 +7,9 @@ Six plain HTML, CSS and JavaScript websites. No build step, no npm install.
 | `magazine/` | Sarani: pages turn like a magazine |
 | `mirror/` | Kannadi: wipe the steamed mirror, drag before and after |
 | `shade/` | Rathu: pick a lipstick and the whole site changes colour |
-| `kavindu/` | Developer portfolio, dark blue: moving network, tech orbiting the photo |
-| `nethmi/` | Developer portfolio, pink and violet: petals, moving shapes |
-| `isuru/` | Developer portfolio, green and gold: aurora light, sliding projects |
+| `kavindu/` | Developer portfolio: a code editor with files, a terminal and typing |
+| `nethmi/` | Developer portfolio: a bento grid, colour moods, cards that flip |
+| `isuru/` | Developer portfolio: huge letters, projects that stack as you scroll |
 | `shared/` | The bride illustration (`face.js`) and the fonts |
 
 `index.html` in the root links to all three.

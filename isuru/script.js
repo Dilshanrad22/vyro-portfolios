@@ -1,5 +1,17 @@
-// aurora: soft ribbons of light
-const RB=[['79,240,168',.30,0],['255,224,102',.16,2.100],['40,190,200',.26,4]];
-scene(()=>0,(g,w,h,t)=>{g.globalCompositeOperation='lighter';RB.forEach(([c,a,o],k)=>{const y0=h*(.24+k*.2),H=h*.34;for(let x=-20;x<w+20;x+=14){const y=y0+Math.sin(x/w*5+t/2600+o)*h*.1+Math.sin(x/w*11-t/1900+o)*h*.035,b=a*(.55+.45*Math.sin(x/w*8+t/1500+o*2)),q=g.createLinearGradient(0,y-H*.7,0,y+H*.3);q.addColorStop(0,`rgba(${c},0)`);q.addColorStop(.72,`rgba(${c},${b})`);q.addColorStop(1,`rgba(${c},0)`);g.fillStyle=q;g.fillRect(x,y-H*.7,14,H)}});g.globalCompositeOperation='source-over'});
-// drag the projects with the mouse
-const pj=$('.proj');let dn=0,sx=0,sl=0;pj.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){dn=1;sx=e.clientX;sl=pj.scrollLeft;pj.style.scrollSnapType='none'}});addEventListener('pointermove',e=>{if(dn)pj.scrollLeft=sl-(e.clientX-sx)});addEventListener('pointerup',()=>{dn=0;pj.style.scrollSnapType=''});
+const WHATSAPP=''; // for example '94771234567'. Empty: nothing is sent.
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cl=x=>Math.max(0,Math.min(1,x)),ez=x=>1-(1-x)**3,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$$('h1 span span').forEach((s,i)=>s.style.setProperty('--i',i));
+const l1=$('.l1'),l2=$('.l2'),por=$('.por'),W=$$('#words span'),ar=$$('.work article'),yr=$$('.yr'),tp=$('.tape div'),ro=$('#role'),RS=ro.dataset.r.split('|');let ri=0,rt=2800,tx=0,ly=scrollY;
+requestAnimationFrame(function f(t){const H=innerHeight,y=scrollY;
+ if(!calm){
+  if(y<H){l1.style.transform=`translateX(${-y*.35}px)`;l2.style.transform=`translateX(${y*.35}px)`;por.style.transform=`translateX(-50%) scale(${1+y/H*.18})`}
+  const r=$('#words').getBoundingClientRect(),n=cl((H*.85-r.top)/(r.height+H*.25))*W.length;W.forEach((w,i)=>w.classList.toggle('on',i<n));
+  ar.forEach((a,i)=>{const b=a.getBoundingClientRect().top;a.style.setProperty('--u',(1-ez(cl((H-b)/H))).toFixed(3));const q=ar[i+1]?cl(1-ar[i+1].getBoundingClientRect().top/H):0;a.style.transform=`scale(${1-q*.09})`});
+  yr.forEach(a=>a.style.setProperty('--u',(1-ez(cl((H-a.getBoundingClientRect().top)/(H*.5)))).toFixed(3)));
+  const w=tp.firstElementChild.offsetWidth;tx=(tx+1.300+Math.abs(y-ly)*.5)%w;tp.style.transform=`translateX(${-tx}px)`;ly=y;
+  if(t>rt){ri=(ri+1)%RS.length;ro.textContent=RS[ri];ro.animate([{transform:'rotate(-4deg) scaleY(0)'},{transform:'rotate(-4deg) scaleY(1)'}],{duration:320,easing:'cubic-bezier(.3,1.500,.5,1)'});rt=t+2300}
+ }else{ar.forEach(a=>a.style.setProperty('--u',0));yr.forEach(a=>a.style.setProperty('--u',0))}
+ requestAnimationFrame(f)});
+/* letters jump away from the pointer */
+const L=$$('.talk h2 span span');addEventListener('pointermove',e=>{if(calm)return;L.forEach(l=>{const r=l.getBoundingClientRect(),d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2),k=Math.max(0,1-d/260);l.style.transform=k?`translateY(${-k*46}px) rotate(${(k*16*(e.clientX<r.left+r.width/2?1:-1)).toFixed(1)}deg)`:''})});
+$('#f').onsubmit=e=>{e.preventDefault();const n=$('#n').value.trim(),m=$('#m').value.trim();if(WHATSAPP)open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hi Isuru, my name is ${n} and I need ${m}.`)}`,'_blank','noopener');$('#ok').textContent=`Thank you, ${n}. This is a sample site, so nothing was sent.`};
