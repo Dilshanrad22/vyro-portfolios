@@ -1,19 +1,19 @@
 const WHATSAPP=''; // for example '94771234567'. Empty: nothing is sent.
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const P=[['Trip Mate','Plan a trip with friends, share the budget and keep every booking in one place.',['Flutter','Node.js','MongoDB']],['Hela Shop','An online store for handmade crafts, with cart, orders and a simple admin page.',['Next.js','Stripe','MySQL']],['Class Board','Teachers mark attendance and parents see results as soon as they are added.',['React','Express.js','MySQL']],['Talk Easy','A private chat app with voice notes and groups, built for slow connections.',['React Native','Firebase']],['Bus Finder','Find the right bus, the next stop and the fare in three languages.',['Next.js','Maps API']],['Kade POS','Billing and stock for small shops. Works even when the internet goes down.',['React','Node.js','SQLite']]];
-/* cards fly in from all sides and land in the grid */
-$$('.b').forEach((b,i)=>{b.style.setProperty('--i',i);const a=i*2.400;b.style.setProperty('--dx',Math.cos(a)*420+'px');b.style.setProperty('--dy',Math.sin(a)*420+'px');b.style.setProperty('--dr',(i%2?1:-1)*(20+i*3)+'deg')});
-/* mood */
-$$('[data-m]').forEach(b=>{if(b.tagName==='BUTTON')b.onclick=()=>{document.documentElement.dataset.m=b.dataset.m;$$('.mood button').forEach(x=>x.setAttribute('aria-pressed',x===b))}});
-/* projects */
-let cur=-1,nx=5200;const sl=$$('.stage span'),dt=$$('.dots button');const show=i=>{sl.forEach((s,k)=>{s.classList.toggle('off',k===cur&&k!==i);s.classList.toggle('on',k===i)});cur=i;dt.forEach((d,k)=>d.classList.toggle('on',k===i));$('#ptxt').innerHTML=`<h3>${P[i][0]}</h3><p>${P[i][1]}</p>`;if(!calm)$('#ptxt').animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'});nx=performance.now()+3200};show(0);dt.forEach((d,i)=>d.onclick=()=>show(i));
-/* dialog */
-const dg=$('#dg'),db=$('#db');$('.x').onclick=()=>dg.close();dg.onclick=e=>{if(e.target===dg)dg.close()};
-$('#stage').onclick=()=>{const p=P[cur];db.innerHTML=`<div class="im">${sl[cur].innerHTML}</div><h2>${p[0]}</h2><p>${p[1]}</p><ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul>`;dg.showModal()};
-$('#say').onclick=()=>{db.innerHTML='';db.append($('#fm').content.cloneNode(true));dg.showModal();$('#f').onsubmit=e=>{e.preventDefault();const n=$('#n').value.trim(),m=$('#m').value.trim();if(WHATSAPP)open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hi Nethmi, I'm ${n}. ${m}`)}`,'_blank','noopener');$('#ok').textContent=`Thank you, ${n}. This is a sample site, so nothing was sent.`}};
-$$('.flip').forEach(f=>f.onclick=()=>f.setAttribute('aria-pressed',f.getAttribute('aria-pressed')!=='true'));
-/* clock, roles, slides */
-$('#ticks').innerHTML=Array.from({length:12},(_,i)=>`<path d="M60 9v5" transform="rotate(${i*30} 60 60)"/>`).join('');
-const ro=$('#role'),RS=ro.dataset.r.split('|');let ri=0,rt=2600;const start=Date.now()-performance.now(),rot=(s,a)=>$(s).setAttribute('transform',`rotate(${a} 60 60)`);let last='';
-requestAnimationFrame(function f(t){const s=(start+performance.now())/1000+19800,d=s%86400;rot('#ss',d%60*6);rot('#mm',d/60%60*6);rot('#hh',d/3600%12*30);const h=Math.floor(d/3600),m=Math.floor(d/60)%60,tx=`Galle, ${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'am':'pm'}`;if(tx!==last)$('#tm').textContent=last=tx;
- if(!calm){if(t>nx&&!dg.open)show((cur+1)%P.length);if(t>rt){ri=(ri+1)%RS.length;ro.textContent=RS[ri];ro.style.display='inline-block';ro.animate([{transform:'translateY(70%) rotate(6deg)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.3,1.600,.5,1)'});rt=t+2400}}requestAnimationFrame(f)});
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});$$('.rv').forEach(x=>io.observe(x));
+$$('h1 span span').forEach((s,i)=>s.style.setProperty('--i',i));
+const nl=$$('nav a:not(.cb)'),sec=nl.map(a=>$(a.getAttribute('href')));const on=()=>{let k=0;sec.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)k=i});nl.forEach((a,i)=>a.classList.toggle('on',i===k))};addEventListener('scroll',on,{passive:true});on();
+/* carousels */
+const CR=$$('.car').map(c=>{const t=c.querySelector('.tr'),d=c.querySelector('.dt'),n=t.children.length;d.innerHTML='<i></i>'.repeat(n);const o={c,t,n,i:0,next:0,from:0,to:0,t0:-1};const pos=i=>{const a=t.children[i];return Math.max(0,Math.min(t.scrollWidth-t.clientWidth,a.offsetLeft-t.offsetLeft-(t.clientWidth-a.offsetWidth)/2))};const mark=()=>[...d.children].forEach((x,k)=>x.classList.toggle('on',k===o.i));o.go=i=>{o.i=(i+n)%n;o.from=t.scrollLeft;o.to=pos(o.i);o.t0=performance.now();t.style.scrollSnapType='none';o.next=o.t0+3200;mark()};c.querySelector('.l').onclick=()=>o.go(o.i-1);c.querySelector('.r').onclick=()=>o.go(o.i+1);t.addEventListener('pointerdown',()=>{o.next=performance.now()+9000;o.t0=-1;t.style.scrollSnapType=''});mark();return o});
+/* canvases */
+const cv=s=>{const c=$(s),g=c.getContext('2d'),o={c,g,w:0,h:0};const fit=()=>{const r=c.parentElement;o.w=r.clientWidth;o.h=r.clientHeight;c.width=o.w;c.height=o.h};fit();new ResizeObserver(fit).observe(c.parentElement);return o};const nt=cv('#net'),bk=cv('#bok');
+const ND=Array.from({length:46},(_,i)=>[i*.618034%1,(i*.414+.1)%1,i*2.400]),BK=Array.from({length:40},(_,i)=>[(i*.618)%1,(i*.377)%1,6+(i*7)%34,i]);
+const g1=$('.g1'),g2=$('.g2'),por=$('.por');
+requestAnimationFrame(function f(t){const y=scrollY,H=innerHeight;
+ if(!calm){if(y<H){g1.style.transform=`translateY(${y*.35}px)`;g2.style.transform=`translateY(${-y*.12}px)`;por.style.transform=`translateX(-50%) translateY(${y*.16}px)`}
+  CR.forEach(o=>{const r=o.c.getBoundingClientRect(),v=r.top<H*.85&&r.bottom>0;if(v&&!o.next)o.next=t+2600;if(v&&o.next&&t>o.next)o.go(o.i+1);if(o.t0>=0){const u=Math.min(1,(performance.now()-o.t0)/700),e=1-(1-u)**3;o.t.scrollLeft=o.from+(o.to-o.from)*e;if(u===1)o.t0=-1}})}
+ const vis=o=>{const r=o.c.getBoundingClientRect();return r.top<H&&r.bottom>0};
+ if(vis(nt)){const{g,w,h}=nt;g.clearRect(0,0,w,h);const p=ND.map(n=>[(n[0]+Math.sin(t/5200+n[2])*.04)*w,(n[1]+Math.cos(t/4700+n[2])*.05)*h]);for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++){const d=Math.hypot(p[i][0]-p[j][0],p[i][1]-p[j][1]);if(d<200){g.strokeStyle=`rgba(255,122,168,${(1-d/200)*.5})`;g.lineWidth=1.500;g.beginPath();g.moveTo(...p[i]);g.lineTo(...p[j]);g.stroke()}}g.fillStyle='#ff9dbf';p.forEach(q=>{g.beginPath();g.arc(q[0],q[1],3,0,7);g.fill()})}
+ if(vis(bk)){const{g,w,h}=bk;g.clearRect(0,0,w,h);BK.forEach(b=>{const yy=((b[1]-t/24000*(1+b[3]%3)*.6)%1+1)%1;g.fillStyle=`rgba(255,190,215,${.1+.12*(b[3]%4)/3})`;g.beginPath();g.arc(b[0]*w+Math.sin(t/2200+b[3])*18,yy*h,b[2],0,7);g.fill()})}
+ if(!calm)requestAnimationFrame(f)});
+$('#f').onsubmit=e=>{e.preventDefault();const n=$('#n').value.trim(),m=$('#m').value.trim();if(WHATSAPP)open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hi Nethmi, I'm ${n}. ${m}`)}`,'_blank','noopener');$('#ok').textContent=`Thank you, ${n}. This is a sample site, so nothing was sent.`};
