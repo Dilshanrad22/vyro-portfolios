@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VYRO TEC</title>
+<meta name="description" content="VYRO TEC. Web design and all your tech work, from simple business websites to cinematic 3D.">
+<meta name="theme-color" content="#07040F"><link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:wght@600&family=Italiana&family=Poppins:wght@400;600;700&display=swap">
+<style>
+:root{--ink:#07040F;--violet:#8F7DFF;--pink:#FF3D8B;--pale:#D9D2EC;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{color:#fff;font:17px/1.6 Poppins,sans-serif;overflow-x:clip}
+#gl{position:fixed;left:0;top:0;width:100%;z-index:0;pointer-events:none}
+h1,h2{font-weight:700;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}h3{font-size:21px;line-height:1.3}
+h1,h2{font-size:clamp(31px,3.7vw,50px)}p{color:var(--pale)}a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+nav{position:fixed;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:28px;height:72px;padding:0 max(5vw,20px);background:linear-gradient(#07040Fcc,#07040F00)}
+nav a{text-decoration:none;padding:10px 0}nav a:first-child{margin-right:auto}nav svg{height:22px;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border-radius:99px;background:var(--pink);color:#14040c;font-weight:600;line-height:1.3;text-decoration:none}
+.btn:hover{background:#fff}.btn.line{background:#07040F66;color:#fff;box-shadow:inset 0 0 0 2px #fff}.btn.line:hover{background:#fff;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+section{position:relative;z-index:1}.long{height:420svh}.show{height:230svh}
+.pin{position:sticky;top:0;height:100svh;overflow:clip}
+.copy{position:absolute;left:max(5vw,20px);bottom:clamp(26px,6svh,60px);max-width:520px}.copy p{margin-top:14px}
+.shade{position:absolute;inset:0;background:radial-gradient(70% 80% at 0 100%,#07040Fdd,#07040F00 75%)}
+.mid{inset:0;max-width:none;display:grid;place-items:center;text-align:center;padding:0 24px;opacity:0}.mid h2{max-width:17em}
+.tag{font-size:15px;margin:0 0 10px!important;color:#fff}
+#services{padding:clamp(80px,11vw,150px) max(5vw,20px);background:linear-gradient(#07040F,#07040Faa 30%,#07040Faa 75%,#07040F)}
+#services>*{max-width:1180px;margin-inline:auto}
+.list{list-style:none;padding:0;margin-top:44px!important;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 44px}
+.list li{grid-column:span 2;border-top:2px solid var(--violet);padding-top:16px}.list li:nth-child(n+4){grid-column:span 3}.list p{margin-top:6px}
+#contact{min-height:100svh;display:grid;align-items:center;justify-items:end;padding:90px max(6vw,20px);background:linear-gradient(90deg,#07040F00 35%,#07040Fb0 75%)}
+#contact>div{max-width:500px}ol{padding-left:1.3em;margin-top:20px}ol li{margin-top:10px;padding-left:6px}ol li::marker{font-weight:700}
+footer{position:relative;z-index:1;background:var(--ink);color:var(--pale);font-size:15px;padding:26px max(5vw,20px);display:flex;flex-wrap:wrap;gap:6px 30px}
+@media(max-width:800px){nav .hide{display:none}.copy{right:20px}.copy .btn{flex:1 1 220px}
+.shade{background:linear-gradient(#07040F00 46%,#07040Fee 74%)}
+.list li,.list li:nth-child(n+4){grid-column:1/-1}.list{gap:24px}
+#contact{align-items:end;padding-bottom:50px;background:linear-gradient(#07040F00 30%,#07040Fe6 62%)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.long,.show{height:100svh}.mid{display:none}}
+.nogl .long,.nogl .show{height:100svh}.nogl .mid{display:none}.nogl section{background-size:cover;background-position:center}
+</style></head><body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<nav><a href="#top" aria-label="VYRO TEC"><svg viewBox="0 0 924 124" role="img"><g transform="translate(12 12)" fill="none" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10"><path d="M0 0L37 100L74 0" transform="translate(0 0)" stroke="#FFFFFF"/><path d="M0 0L37 52L74 0M37 52V100" transform="translate(124 0)" stroke="#FFFFFF"/><path d="M0 100V0H38A28 28 0 0 1 38 56H0M36 56L66 100" transform="translate(252 0)" stroke="#FFFFFF"/><path d="M50 0A50 50 0 1 1 49.99 0Z" transform="translate(368 0)" stroke="#FFFFFF"/><path d="M0 0H68M34 0V100" transform="translate(570 0)" stroke="#FFFFFF"/><path d="M58 0H0V100H58M0 50H50" transform="translate(692 0)" stroke="#FFFFFF"/><path d="M87 16.4A50 50 0 1 0 87 83.6" transform="translate(802 0)" stroke="#FFFFFF"/></g></svg></a><a class="hide" href="#services">Services</a><a href="#work">Designs</a><a class="hide" href="#contact">Contact</a></nav>
+<main>
+<section id="top" class="long" data-s="hero"><div class="pin"><div class="shade"></div>
+<div class="copy a"><h1>Websites people stop scrolling for</h1><p>Web design and all your tech work.</p>
+<div class="row"><a class="btn" href="https://wa.me/94717646067?text=Hi%2C%20I%20need%20a%20website">Message us on WhatsApp</a><a class="btn line" href="#work">See our designs</a></div></div>
+<div class="copy mid"><h2>What should people see when they look at your business?</h2></div></div></section>
+<section id="work" class="show" data-s="ring"><div class="pin"><div class="shade"></div><div class="copy"><p class="tag">Design concept</p><h2>A jewellery shop where the stone does the talking</h2><p>Scroll, and the sapphire turns in the light.</p><div class="row"><a class="btn" href="https://wa.me/94717646067?text=Hi%2C%20I%20want%20a%20website%20like%20your%20design%20concept">I want one like this</a></div></div></div></section>
+<section class="show" data-s="tea"><div class="pin"><div class="shade"></div><div class="copy"><p class="tag">Design concept</p><h2>A tea brand you can almost smell</h2><p>One cup, one splash, and your product is the whole page.</p><div class="row"><a class="btn" href="https://wa.me/94717646067?text=Hi%2C%20I%20want%20a%20website%20like%20your%20design%20concept">I want one like this</a></div></div></div></section>
+<section class="show" data-s="crab"><div class="pin"><div class="shade"></div><div class="copy"><p class="tag">Design concept</p><h2>A restaurant site that makes people hungry</h2><p>Menu, table bookings and WhatsApp orders, right behind the crab.</p><div class="row"><a class="btn" href="https://wa.me/94717646067?text=Hi%2C%20I%20want%20a%20website%20like%20your%20design%20concept">I want one like this</a></div></div></div></section>
+<section id="services" data-s="jungle"><h2>What we build</h2><ul class="list">
+<li><h3>Web design</h3><p>A look that fits your business, on phones and on computers.</p></li>
+<li><h3>Web development</h3><p>We turn the design into a working site, with 3D animation if you want it.</p></li>
+<li><h3>Web apps</h3><p>Online systems for bookings, orders, members and more.</p></li>
+<li><h3>UI/UX design</h3><p>Screens planned so your customers find what they need easily.</p></li>
+<li><h3>AI solutions</h3><p>Tools that save you time, like a chat that answers common questions.</p></li></ul></section>
+<section id="contact" data-s="dawn"><div><h2>Now let’s start on yours</h2>
+<ol><li>Send us a WhatsApp message and tell us about your business.</li><li>We show you a design that suits it.</li><li>Once you say yes, we build the site and put it online.</li></ol>
+<div class="row"><a class="btn" href="https://wa.me/94717646067?text=Hi%2C%20I%20need%20a%20website">Message us on WhatsApp</a><a class="btn line" href="tel:+94717646067">071 764 6067</a></div></div></section>
+</main><footer><span>VYRO TEC, Sri Lanka</span><span>Web design and all your tech work</span><span>Photos on this page were made with AI.</span></footer>
+<script src="app.js"></script></body></html>
